@@ -18,6 +18,8 @@ export default function robots(): MetadataRoute.Robots {
           "/nearYou/",
           "/thank-you",
           "/community",
+          "/feed",
+          "/tournament/view",
           "/events/sessions/ticket/",
           "/events/sessions-badminton-doubles-rackonnect-delhi-22-aug-2026-test",
         ],

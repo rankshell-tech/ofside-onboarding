@@ -15,6 +15,10 @@ export const UNIVERSAL_LINK_PATHS = [
   '/nearYou/venueDetailPage',
   '/nearYou/venueDetailPage/*',
   '/nearYou/*',
+  '/tournament/view',
+  '/tournament/view/*',
+  '/feed',
+  '/feed/*',
 ];
 
 export type UniversalLinkConfigStatus = {
