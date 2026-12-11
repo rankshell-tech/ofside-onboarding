@@ -127,13 +127,13 @@ export function FeedsSection() {
             data-reveal="feature-card"
             className="overflow-hidden rounded-[1.75rem] bg-[#f7f7f8] shadow-[0_1px_0_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04]"
           >
-            <div className="relative h-52 sm:h-60">
+            <div className="relative h-52 bg-[#071428] sm:h-60">
               <Image
-                src="/assets/pexels-shvets-production-8007094.jpg"
-                alt="A player lunging for a shot on an indoor court"
+                src="/assets/feeds-banner.jpeg"
+                alt="Ofside Feeds, with a live match score and reactions"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-[center_30%]"
+                className="object-cover object-[18%_center]"
               />
             </div>
             <p className="px-5 py-4 text-lg font-semibold leading-snug tracking-tight text-gray-950">
@@ -165,11 +165,11 @@ export function FeedsSection() {
             className="relative min-h-56 overflow-hidden rounded-[1.75rem] shadow-[0_1px_0_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04] lg:col-span-2"
           >
             <Image
-              src="/assets/pexels-shvets-production-8007075.jpg"
-              alt="A shuttlecock on an indoor court after a point"
+              src="/assets/banner_1232_530.jpg"
+              alt="A player smashing on a night court, with other games underway"
               fill
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover object-[center_70%]"
+              className="object-cover object-[72%_center]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
             <p className="absolute bottom-0 left-0 right-0 px-5 py-5 text-lg font-semibold leading-snug tracking-tight text-white sm:max-w-md sm:text-xl">
@@ -215,13 +215,13 @@ export function PressArticleSection() {
             />
           </div>
 
-          <div className="pointer-events-none absolute inset-x-[18%] top-0 hidden h-[78%] bg-black sm:block lg:inset-x-[26%] lg:h-[82%]">
+          <div className="pointer-events-none absolute inset-x-[14%] top-0 h-[70%] bg-black sm:h-[76%] lg:inset-x-[24%] lg:h-[80%]">
             <Image
-              src="/assets/Hardik_jain.jpeg"
+              src="/assets/hardik-press.png"
               alt="Hardik Jain, co-founder of Ofside"
               fill
-              sizes="420px"
-              className="object-cover object-top mix-blend-darken grayscale contrast-125"
+              sizes="(max-width: 1024px) 70vw, 480px"
+              className="object-cover object-top"
             />
           </div>
 
