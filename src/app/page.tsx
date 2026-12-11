@@ -1,3 +1,4 @@
+import { FeedsSection, PressArticleSection } from "./components/FeedsAndPress";
 import HomeHero, { SportsWeCover } from "./components/HomeHero";
 import {
   CtaBand,
@@ -178,6 +179,9 @@ export default function Home() {
           learnMoreHref="/players"
         />
       </Section>
+
+      <FeedsSection />
+      <PressArticleSection />
 
       {/* Stats strip */}
       <Section className="border-y border-gray-100 bg-[linear-gradient(180deg,_#fffdf2_0%,_#ffffff_100%)] py-16">
