@@ -215,17 +215,17 @@ export function PressArticleSection() {
             />
           </div>
 
-          <div className="pointer-events-none absolute inset-x-[14%] top-0 h-[70%] bg-black sm:h-[76%] lg:inset-x-[24%] lg:h-[80%]">
+          <div className="pointer-events-none relative z-10 mx-auto -mt-24 w-[min(78%,18rem)] sm:-mt-32 sm:w-[min(70%,20rem)] lg:absolute lg:inset-y-6 lg:right-8 lg:left-auto lg:mt-0 lg:flex lg:w-auto lg:items-center">
             <Image
-              src="/assets/hardik-press.png"
-              alt="Hardik Jain, co-founder of Ofside"
-              fill
-              sizes="(max-width: 1024px) 70vw, 480px"
-              className="object-cover object-top"
+              src="/assets/press-social-full.jpg"
+              alt="Ofside social graphic for the New Indian Express feature, A Whole New Ball Game"
+              width={640}
+              height={800}
+              className="h-auto w-full object-contain shadow-[0_18px_50px_rgba(0,0,0,0.28)] lg:h-full lg:w-auto"
             />
           </div>
 
-          <div className="relative z-10 -mt-28 mx-0 bg-black px-5 py-6 text-white sm:-mt-40 sm:mx-6 sm:px-8 sm:py-8 lg:absolute lg:bottom-8 lg:left-8 lg:right-auto lg:mx-0 lg:mt-0 lg:w-[min(100%,38rem)] lg:px-8 lg:py-8">
+          <div className="relative z-10 mx-0 mt-4 bg-black px-5 py-6 text-white sm:mx-6 sm:px-8 sm:py-8 lg:absolute lg:bottom-8 lg:left-8 lg:mx-0 lg:mt-0 lg:w-[min(100%,24rem)] lg:px-8 lg:py-8">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">In the press</span>
               <a
