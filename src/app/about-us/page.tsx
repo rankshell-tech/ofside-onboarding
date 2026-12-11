@@ -16,6 +16,7 @@ const teamMembers = [
   // },
 ];
 
+
 const aboutCards = [
   {
     title: "Who we are",
