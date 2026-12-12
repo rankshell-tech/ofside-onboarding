@@ -243,7 +243,8 @@ export function FeedsSection() {
               alt=""
               width={400}
               height={400}
-              className="pointer-events-none absolute -right-16 -top-10 w-56 rotate-12 mix-blend-multiply transition-transform duration-700 group-hover:rotate-[24deg] sm:w-64"
+              sizes="320px"
+              className="pointer-events-none absolute -right-12 -top-12 w-48 rotate-12 mix-blend-multiply transition-transform duration-700 group-hover:rotate-[24deg] lg:-right-16 lg:-top-10 lg:w-64"
             />
             <div className="relative">
               <div className="flex items-center gap-2">
