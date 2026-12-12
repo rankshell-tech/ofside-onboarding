@@ -173,20 +173,16 @@ function RankingMock() {
   );
 }
 
-const feedReasons = [
-  {
-    caption: "Post the result while the game is still the conversation.",
-    visual: <PerformanceMock />,
-  },
-  {
-    caption: "Match scores your crew can react to.",
-    visual: <ScoreMock />,
-  },
-  {
-    caption: "Tournament ranking, shared as a card.",
-    visual: <RankingMock />,
-  },
-];
+function TwoTone({ lead, rest, className = "" }: { lead: string; rest: string; className?: string }) {
+  return (
+    <p className={`text-balance font-semibold leading-[1.15] tracking-tight ${className}`}>
+      <span className="text-gray-950">{lead}</span> <span className="text-gray-400">{rest}</span>
+    </p>
+  );
+}
+
+const tile =
+  "group relative overflow-hidden rounded-[2rem] bg-[#e9e9ec] ring-1 ring-black/[0.03] transition-colors duration-300 hover:bg-[#e4e4e8]";
 
 export function FeedsSection() {
   return (
@@ -199,29 +195,83 @@ export function FeedsSection() {
           description="Stats, match scores, wins and losses, player performances and tournament rankings. One place to share them."
         />
 
-        <div className="mt-10 grid items-stretch gap-4 lg:mt-14 lg:grid-cols-3">
-          {feedReasons.map((reason) => (
-            <article
-              key={reason.caption}
-              data-reveal="feature-card"
-              className="flex h-full flex-col rounded-[1.75rem] bg-[#f7f7f8] p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04] sm:p-5"
-            >
-              {reason.visual}
-              <p className="mt-auto pt-5 text-lg font-semibold leading-snug tracking-tight text-gray-950">
-                {reason.caption}
-              </p>
-            </article>
-          ))}
-        </div>
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {/* Tall card: performance post + CTA */}
+          <article data-reveal="feature-card" className={`${tile} flex flex-col p-4 sm:p-5 md:row-span-2`}>
+            <div className="flex flex-1 items-center rounded-[1.6rem] bg-white/70 p-3 sm:p-5">
+              <div className="w-full transition-transform duration-500 group-hover:-translate-y-1">
+                <PerformanceMock />
+              </div>
+            </div>
+            <div className="px-2 pb-2 pt-8">
+              <TwoTone
+                lead="Post the result"
+                rest="while the game is still the conversation."
+                className="text-[1.6rem] sm:text-[1.85rem]"
+              />
+              <Link
+                href="/players"
+                className="mt-6 inline-flex items-center gap-3 rounded-full bg-gray-950 py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white transition hover:bg-gray-800"
+              >
+                Open in the app
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-gray-950">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </div>
+          </article>
 
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/players"
-            className="inline-flex items-center gap-2 rounded-full bg-gray-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800"
+          {/* Score post */}
+          <article data-reveal="feature-card" className={`${tile} flex flex-col p-4 sm:p-5`}>
+            <div className="-rotate-[1.5deg] transition-transform duration-500 group-hover:rotate-0">
+              <ScoreMock />
+            </div>
+            <TwoTone
+              lead="Match scores"
+              rest="your crew can react to."
+              className="mt-auto px-2 pb-2 pt-6 text-xl sm:text-[1.35rem]"
+            />
+          </article>
+
+          {/* Stat card with bleeding ball */}
+          <article
+            data-reveal="feature-card"
+            className={`${tile} flex min-h-[15rem] flex-col justify-end p-6 sm:p-7`}
           >
-            Open in the app
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            <Image
+              src="/assets/sports/football.webp"
+              alt=""
+              width={400}
+              height={400}
+              className="pointer-events-none absolute -right-16 -top-10 w-56 rotate-12 mix-blend-multiply transition-transform duration-700 group-hover:rotate-[24deg] sm:w-64"
+            />
+            <div className="relative">
+              <div className="flex items-center gap-2">
+                <Heart className="h-7 w-7 fill-rose-500 text-rose-500" />
+                <p className="text-6xl font-semibold tracking-tight text-gray-950 sm:text-7xl">24</p>
+              </div>
+              <p className="mt-3 max-w-[14rem] text-sm leading-5 text-gray-500">
+                Likes on a weekend league result, before the team has left the ground.
+              </p>
+            </div>
+          </article>
+
+          {/* Wide card: ranking bleeding off the bottom-right */}
+          <article
+            data-reveal="feature-card"
+            className={`${tile} flex min-h-[22rem] flex-col p-6 sm:p-8 md:col-span-2 md:flex-row md:items-end`}
+          >
+            <TwoTone
+              lead="Tournament rankings,"
+              rest="shared as a card your whole league can follow."
+              className="relative z-10 text-[1.6rem] sm:text-[1.85rem] md:max-w-[17rem]"
+            />
+            <div className="relative -mb-24 mt-8 md:absolute md:-bottom-16 md:right-8 md:m-0 md:w-[min(46%,22rem)] lg:right-12">
+              <div className="rotate-[2deg] transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-0">
+                <RankingMock />
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
