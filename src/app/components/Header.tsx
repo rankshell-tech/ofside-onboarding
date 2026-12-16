@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { EVENT } from "@/lib/eventConfig";
+import { FOOTBALL_TOURNAMENT } from "@/lib/footballTournamentConfig";
 
 type NavLink = {
   name: string;
@@ -12,9 +12,10 @@ type NavLink = {
   highlight?: boolean;
 };
 
-const sessionsLink: NavLink = {
-  name: "Sessions",
-  href: `/events/${EVENT.path}`,
+/** Highlighted event tag in the nav (previously SESSIONS). */
+const eventLink: NavLink = {
+  name: "Football",
+  href: `/events/${FOOTBALL_TOURNAMENT.path}`,
   highlight: true,
 };
 
@@ -23,37 +24,28 @@ const navLinks: NavLink[] = [
   { name: "Features", href: "/players" },
   { name: "About Us", href: "/about-us" },
   { name: "Contact Us", href: "/contact-us" },
-  sessionsLink,
+  eventLink,
   { name: "Download App", href: "/players", primary: true },
 ];
 
-/** Menu drawer links — Sessions stays visible in the mobile top bar. */
+/** Menu drawer links — the event tag stays visible in the mobile top bar. */
 const mobileMenuLinks = navLinks.filter((link) => !link.highlight);
 
-function SessionsNavLogo({
-  className,
-  emojiClassName = "sessions-nav-emoji -ml-0.5 h-6 w-6 object-contain",
-}: {
-  className: string;
-  emojiClassName?: string;
-}) {
+function FootballNavTag({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="inline-flex items-center leading-none">
-      <Image
-        src={EVENT.logoSrc}
-        alt="SESSIONS"
-        width={96}
-        height={22}
-        className={`w-auto object-contain object-center ${className}`}
-      />
-      <Image
-        src="/assets/shuttlecock.png"
-        alt=""
-        width={32}
-        height={32}
-        className={emojiClassName}
-        aria-hidden
-      />
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full bg-gray-950 font-bold uppercase tracking-[0.08em] text-[#FFF201] transition hover:bg-gray-800 ${
+        compact ? "px-2.5 py-1 text-[10px]" : "px-3 py-1.5 text-[11px]"
+      }`}
+    >
+      <span aria-hidden className={compact ? "text-[12px] leading-none" : "text-[13px] leading-none"}>
+        ⚽
+      </span>
+      Football
+      <span className="relative flex h-1.5 w-1.5" aria-hidden>
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFF201] opacity-60" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#FFF201]" />
+      </span>
     </span>
   );
 }
@@ -79,7 +71,7 @@ export default function Header() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-40 w-full border-b border-white/60 bg-white/90 backdrop-blur sm:sticky sm:top-0">
-      {/* Mobile: Ofside left, Sessions + menu right */}
+      {/* Mobile: Ofside left, Football tag + menu right */}
       <nav className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-3 sm:px-6 lg:hidden">
         <Link href="/" className="shrink-0">
           <Image
@@ -94,14 +86,11 @@ export default function Header() {
 
         <div className="flex items-center gap-2.5">
           <Link
-            href={sessionsLink.href}
+            href={eventLink.href}
             className="inline-flex items-center"
-            aria-label="SESSIONS event"
+            aria-label={`${FOOTBALL_TOURNAMENT.name} — register your team`}
           >
-            <SessionsNavLogo
-              className="h-4"
-              emojiClassName="sessions-nav-emoji -ml-0.5 h-[1.15rem] w-[1.15rem] object-contain"
-            />
+            <FootballNavTag compact />
           </Link>
           <button
             type="button"
@@ -128,9 +117,9 @@ export default function Header() {
               key={link.name}
               href={link.href}
               className={linkClassName(link)}
-              aria-label={link.highlight ? "SESSIONS event" : undefined}
+              aria-label={link.highlight ? `${FOOTBALL_TOURNAMENT.name} — register your team` : undefined}
             >
-              {link.highlight ? <SessionsNavLogo className="h-4" /> : link.name}
+              {link.highlight ? <FootballNavTag /> : link.name}
             </Link>
           ))}
         </div>
