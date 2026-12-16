@@ -16,7 +16,7 @@ function requireResendInProduction(context: string): void {
   }
 }
 
-async function sendHtmlEmail(opts: {
+export async function sendHtmlEmail(opts: {
   to: string | string[];
   subject: string;
   html: string;
@@ -269,7 +269,7 @@ export async function sendAdminInterestNotificationEmail(input: {
   });
 }
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return String(value || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -277,6 +277,6 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function escapeAttr(value: string): string {
+export function escapeAttr(value: string): string {
   return escapeHtml(value).replace(/'/g, "&#39;");
 }
